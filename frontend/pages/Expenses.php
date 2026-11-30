@@ -75,7 +75,7 @@
 
     <main class="content">
       <nav id="add-expense-sidebar" class="add-expense-sidebar">
-        <form id="expense-form" name="expenseForm" method="POST">
+        <form id="expense-form" action="/Expense_Tracker/expenses" method="POST">
           <ul>
             <li>
               <label for="amount">Amount</label>

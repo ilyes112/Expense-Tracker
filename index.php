@@ -20,7 +20,21 @@ switch ($uri) {
         break;
 
     case '/expenses':
-        require 'frontend/pages/Expenses.php';
+       if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+        
+            require 'frontend/pages/Expenses.php';
+
+        } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            require_once 'backend/config/database.php';
+            require_once 'backend/controllers/ExpenseController.php';
+            $pdo = getDatabaseConnection();
+            $controller = new ExpenseController($pdo);
+            $controller->store();
+
+        }
+        
+    break;
         break;
 
     case '/savings':
